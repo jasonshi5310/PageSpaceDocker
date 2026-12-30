@@ -1,0 +1,14 @@
+**
+!web/
+web/**
+!web/package.json
+!web/package-lock.json
+!web/tsconfig.json
+!web/vite.config.ts
+!web/backend/*.ts
+!web/frontend/*.ts
+!web/frontend/*.tsx
+!web/frontend/index.html
+!web/frontend/style.css
+!web/shared/*.ts
+!web/tests/*.ts

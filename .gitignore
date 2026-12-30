@@ -54,3 +54,9 @@ Local.xcconfig
 !iPad/Assets.xcassets/AppIcon.appiconset/AppIcon.png
 
 !Docs/Workspace.png
+
+# WSL / Docker workspace
+/data/
+/web/node_modules/
+/web/dist/
+!/.env.example

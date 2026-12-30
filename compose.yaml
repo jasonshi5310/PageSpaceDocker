@@ -1,0 +1,12 @@
+services:
+  pagespace:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${PAGESPACE_PORT:-8080}:8080"
+    volumes:
+      - "${ORIGINALS_DIR:-./data/originals}:/data/originals:ro"
+      - "${EDITS_DIR:-./data/edits}:/data/edits:ro"
+      - "${FONTS_DIR:-./data/fonts}:/data/fonts:ro"
+      - "${PROJECTS_DIR:-./data/projects}:/data/projects"
+      - "${EXPORTS_DIR:-./data/exports}:/data/exports"
