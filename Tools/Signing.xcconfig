@@ -1,3 +1,0 @@
-// Override in an untracked Local.xcconfig next to project.yml.
-PRODUCT_BUNDLE_IDENTIFIER = org.pagespace.editor.pad
-#include? "../Local.xcconfig"

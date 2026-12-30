@@ -1,31 +1,14 @@
-# SwiftPM and local Xcode state
-.build/
-.swiftpm/
-DerivedData/
+# Local files and build output
 build/
-xcuserdata/
-*.xcuserstate
-*.xcuserdatad
-*.xccheckout
-*.xcschemeproxy
 .DS_Store
-.AppleDouble/
 ._*
 *.log
-*.xcresult/
-*.xcarchive/
-*.dSYM/
-*.app/
-*.ipa
 *.zip
 
-# Credentials, signing and local overrides
+# Credentials and local overrides
 .env
 .env.*
 *.local
-Local.xcconfig
-*.mobileprovision
-*.provisionprofile
 *.p12
 *.p8
 *.key
@@ -51,9 +34,6 @@ Local.xcconfig
 *.MOV
 *.psd
 *.pxd
-!iPad/Assets.xcassets/AppIcon.appiconset/AppIcon.png
-
-!Docs/Workspace.png
 
 # WSL / Docker workspace
 /data/

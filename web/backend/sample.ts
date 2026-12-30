@@ -5,7 +5,6 @@ import { box, page } from "../shared/layout.ts";
 import { groupFiles, reconcile } from "../shared/library.ts";
 import type { Photos } from "./photos.ts";
 
-// Same four generated assets, EXIF rotation and five layouts as the Apple verification book.
 export async function makeSample(dir: string, photos: Photos) {
   const artwork = (w: number, h: number, hue: number) => {
     const hills = ["#688891", "#456874", "#274855", "#182e38"].map((color, i) => {

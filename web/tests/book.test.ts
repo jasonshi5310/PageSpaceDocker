@@ -15,9 +15,9 @@ const source = (width: number, height = width, edit = false): Source => ({
 const frame = (w: number, h = w) => makeFrame("sky", [[0, 0], [w, h]]);
 const entry = (s: Source): Entry => ({ id: s.stamp.file, stamp: s.stamp, source: s });
 
-test("Swift V1 arrays, optional legacy fields and portable copies retain independent crops", () => {
+test("V1 arrays, optional legacy fields and portable copies retain independent crops", () => {
   const b = newBook();
-  b.original = "/Users/Example/Photos";
+  b.original = "/archive/photos";
   b.links = { sky: { fixedOriginal: true, current: source(600, 400) }, unused: { fixedOriginal: false } };
   b.sheets[1]!.frames = [frame(127), { ...frame(127), zoom: 2 }];
   b.sheets[1]!.texts = [makeText("页面标题", [[20, 30], [90, 20]])];

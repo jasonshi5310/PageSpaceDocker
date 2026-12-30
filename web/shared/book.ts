@@ -47,7 +47,7 @@ const paperSchema = z.object({
   trim: z.boolean(), snap: z.boolean(), cropGrid: z.union([z.literal(2), z.literal(3)]).optional(),
 });
 
-// Swift encodes CGRect as [origin, size], not an object of four properties.
+// V1 stores each box as [[x, y], [width, height]] in millimeters.
 const pair = (min: number, max: number) => {
   const n = z.number().min(min).max(max);
   return z.tuple([n, n]);

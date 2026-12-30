@@ -55,11 +55,11 @@ test("mounts: one-level chapter, actual HEIC, EXIF, repeat observation and repla
   assert.equal(changed.choices.get("forest")!.health, "待检查");
 });
 
-test("project writes compare actual bytes, keep external changes and detach Mac roots", async t => {
+test("project writes compare actual bytes, keep external changes and detach unmounted roots", async t => {
   const loc = await setup(t), b = newBook();
   const initial = await saveProject(loc, "中文", b, null);
   const path = join(loc.data, "projects", initial.name);
-  const external = JSON.stringify({ ...b, original: "/Users/Elsewhere/Photos" });
+  const external = JSON.stringify({ ...b, original: "/external/photos" });
   await writeFile(path, external);
   const incoming = await readProject(loc, initial.name);
   assert.equal(incoming.detached, true);
