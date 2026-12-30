@@ -4,11 +4,11 @@ import {
   AlignStartVertical, Bold, ChevronDown, Crop, Italic, Lock, Unlock, X, type LucideIcon,
 } from "lucide-react";
 import { clamp, resetFrame, type Frame, type Paper, type TextBox } from "../shared/book.ts";
-import { albumFonts, fontSchema, isAlbumFont, isSystemFont, systemFonts } from "../shared/fonts.ts";
 import { advice, decimal } from "../shared/dpi.ts";
 import { box, page, resize, type Alignment, type Side } from "../shared/layout.ts";
 import { ratio } from "../shared/library.ts";
 import type { Editor } from "./editor.ts";
+import { FontPicker } from "./FontPicker.tsx";
 import { Tool } from "./Navigation.tsx";
 
 function Field({ label, n, change }: { label: string; n: number; change: (n: number) => void }) {
@@ -82,12 +82,9 @@ function ImageMode({ s }: { s: Editor }) {
   </div>;
 }
 
-const fontSamples = { 中文: "夏日海边", 英文: "Summer Days", 日文: "あの夏の写真", 自定义: "写真 · Summer" };
-
 function TextSettings({ s, item }: { s: Editor; item: TextBox }) {
   const [value, setValue] = useState(item.text);
   const { catalog, scanning } = s.fonts;
-  const group = isAlbumFont(item.font) ? albumFonts[item.font].group : isSystemFont(item.font) ? "中文" : "自定义";
   const missing = item.font.startsWith("custom-") && !catalog?.fonts.some(f => f.id === item.font);
   useEffect(() => setValue(item.text), [item.id, item.text]);
   return <>
@@ -100,24 +97,7 @@ function TextSettings({ s, item }: { s: Editor; item: TextBox }) {
       onBlur={() => s.updateText(item.id, { text: value })} />
     <Field label="字号 pt" n={item.fontSize}
       change={fontSize => s.updateText(item.id, { fontSize: clamp(fontSize, 1, 144) })} />
-    <label className="field"><span>字体</span>
-      <select aria-label="字体" value={item.font}
-        onChange={e => s.updateText(item.id, { font: fontSchema.parse(e.target.value) })}>
-        {missing && <option disabled value={item.font}>{scanning ? "正在读取字体…" : "自定义字体缺失"}</option>}
-        {["中文", "英文", "日文"].map(language => <optgroup key={language} label={language}>
-          {language === "中文" && Object.entries(systemFonts).map(([id, font]) =>
-            <option key={id} value={id}>{font.label}</option>)}
-          {Object.entries(albumFonts).filter(([, font]) => font.group === language).map(([id, font]) =>
-            <option key={id} value={id}>{font.label}</option>)}
-        </optgroup>)}
-        {!!catalog?.fonts.length && <optgroup label="自定义">
-          {catalog.fonts.map(font => <option key={font.id} value={font.id}>{font.label}</option>)}
-        </optgroup>}
-      </select>
-    </label>
-    {!missing && <div className="font-sample" title="字体预览" style={{
-      fontFamily: s.fonts.family(item), fontWeight: item.bold ? "bold" : "normal", fontStyle: item.italic ? "italic" : "normal",
-    }}>{fontSamples[group]}</div>}
+    <FontPicker s={s} item={item} />
     <div className="control-row">
       <Tool icon={Bold} label="加粗" active={item.bold}
         onClick={() => s.updateText(item.id, { bold: !item.bold })}>加粗</Tool>

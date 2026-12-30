@@ -3,6 +3,8 @@ import { fontFile, isSystemFont, systemFonts, type FontCatalog } from "../shared
 import { request } from "./api.ts";
 import type { Editor } from "./editor.ts";
 
+type FontStyle = Pick<TextBox, "font" | "bold">;
+
 export class Fonts {
   catalog?: FontCatalog;
   scanning = false;
@@ -29,7 +31,7 @@ export class Fonts {
     }
   }
 
-  load(s: Editor, item: TextBox) {
+  load(s: Editor, item: FontStyle) {
     if (isSystemFont(item.font)) return;
     const key = fontFile(item.font, item.bold);
     if (this.faces.has(key)) return;
@@ -46,7 +48,7 @@ export class Fonts {
     }, () => s.notify("字体预览加载失败，请检查字体文件后点击「刷新字体」。"));
   }
 
-  family(item: TextBox) {
+  family(item: FontStyle) {
     if (isSystemFont(item.font)) return systemFonts[item.font].css;
     const face = this.faces.get(fontFile(item.font, item.bold));
     return face?.status === "loaded" ? `${face.family}, sans-serif` : "sans-serif";
